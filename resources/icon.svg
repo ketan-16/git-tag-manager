@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <!-- Source for resources/icon.png (the Marketplace needs a PNG). -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#16325C"/>
+      <stop offset="1" stop-color="#0B1524"/>
+    </linearGradient>
+    <linearGradient id="tag" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFC24D"/>
+      <stop offset="1" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <rect width="256" height="256" rx="56" fill="url(#bg)"/>
+
+  <!-- commit line -->
+  <path d="M70 38v180" stroke="#5F7FAF" stroke-width="10" stroke-linecap="round"/>
+  <circle cx="70" cy="62" r="15" fill="#0F1D33" stroke="#9DB6DB" stroke-width="9"/>
+  <circle cx="70" cy="194" r="15" fill="#0F1D33" stroke="#9DB6DB" stroke-width="9"/>
+  <circle cx="70" cy="128" r="18" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="6"/>
+
+  <!-- tag on the middle commit -->
+  <path d="M104 128l34-38h70a10 10 0 0 1 10 10v56a10 10 0 0 1-10 10h-70z" fill="url(#tag)" stroke="url(#tag)" stroke-width="12" stroke-linejoin="round"/>
+  <circle cx="142" cy="128" r="11" fill="#0F1D33"/>
+</svg>

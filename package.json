@@ -1,0 +1,329 @@
+{
+  "name": "git-tag-manager",
+  "displayName": "Git Tag Manager",
+  "description": "A lightweight commit list for tagging releases: see the tags on your branch, whether each one is on the remote, and tag or tag-and-push with a right-click.",
+  "version": "0.1.0",
+  "publisher": "ketan-16",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ketan-16/git-tag-manager.git"
+  },
+  "bugs": {
+    "url": "https://github.com/ketan-16/git-tag-manager/issues"
+  },
+  "homepage": "https://github.com/ketan-16/git-tag-manager#readme",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "SCM Providers",
+    "Other"
+  ],
+  "keywords": [
+    "git",
+    "tag",
+    "tags",
+    "release",
+    "semver",
+    "version",
+    "push",
+    "deploy",
+    "commit"
+  ],
+  "icon": "resources/icon.png",
+  "galleryBanner": {
+    "color": "#0F1B2D",
+    "theme": "dark"
+  },
+  "main": "./out/extension.js",
+  "extensionKind": [
+    "workspace"
+  ],
+  "extensionDependencies": [
+    "vscode.git"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Git Tag Manager runs Git commands in the workspace, so it needs a trusted workspace."
+    },
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Git Tag Manager needs a local Git repository."
+    }
+  },
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "gitTagManager",
+          "title": "Git Tag Manager",
+          "icon": "resources/activity.svg"
+        }
+      ]
+    },
+    "views": {
+      "gitTagManager": [
+        {
+          "id": "gitTagManager.commits",
+          "name": "Commits",
+          "icon": "resources/activity.svg",
+          "contextualTitle": "Git Tag Manager"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "gitTagManager.commits",
+        "contents": "Looking for a Git repository...",
+        "when": "gitTagManager.state == loading"
+      },
+      {
+        "view": "gitTagManager.commits",
+        "contents": "No Git repository is open in this window.\n[Open Folder](command:vscode.openFolder)",
+        "when": "gitTagManager.state == noRepo"
+      },
+      {
+        "view": "gitTagManager.commits",
+        "contents": "The built-in Git extension is turned off, and Git Tag Manager needs it.\n[Open Git Settings](command:workbench.action.openSettings?%22git.enabled%22)",
+        "when": "gitTagManager.state == noGit"
+      },
+      {
+        "view": "gitTagManager.commits",
+        "contents": "This branch has no commits yet.",
+        "when": "gitTagManager.state == empty"
+      }
+    ],
+    "commands": [
+      {
+        "command": "gitTagManager.refresh",
+        "title": "Refresh",
+        "category": "Git Tag Manager",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "gitTagManager.tagLatest",
+        "title": "Tag Latest Commit...",
+        "category": "Git Tag Manager",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "gitTagManager.tagLatestAndPush",
+        "title": "Tag Latest Commit and Push to Remote...",
+        "category": "Git Tag Manager"
+      },
+      {
+        "command": "gitTagManager.configureNaming",
+        "title": "Configure Tag Naming...",
+        "category": "Git Tag Manager"
+      },
+      {
+        "command": "gitTagManager.createTag",
+        "title": "Tag...",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "gitTagManager.createTagAndPush",
+        "title": "Tag and Push to Remote..."
+      },
+      {
+        "command": "gitTagManager.pushTag",
+        "title": "Push Tag to Remote",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "gitTagManager.deleteTag",
+        "title": "Delete Local Tag..."
+      },
+      {
+        "command": "gitTagManager.copyCommitHash",
+        "title": "Copy Commit Hash"
+      },
+      {
+        "command": "gitTagManager.copyTagName",
+        "title": "Copy Tag Name"
+      },
+      {
+        "command": "gitTagManager.loadMore",
+        "title": "Load More Commits"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "gitTagManager.createTag",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.createTagAndPush",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.pushTag",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.deleteTag",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.copyCommitHash",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.copyTagName",
+          "when": "false"
+        },
+        {
+          "command": "gitTagManager.loadMore",
+          "when": "false"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "gitTagManager.tagLatest",
+          "when": "view == gitTagManager.commits && gitTagManager.state == ready",
+          "group": "navigation@1"
+        },
+        {
+          "command": "gitTagManager.refresh",
+          "when": "view == gitTagManager.commits",
+          "group": "navigation@2"
+        },
+        {
+          "command": "gitTagManager.tagLatestAndPush",
+          "when": "view == gitTagManager.commits && gitTagManager.state == ready",
+          "group": "1_tag@1"
+        },
+        {
+          "command": "gitTagManager.configureNaming",
+          "when": "view == gitTagManager.commits",
+          "group": "2_settings@1"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "gitTagManager.createTag",
+          "when": "view == gitTagManager.commits && viewItem == commit",
+          "group": "inline"
+        },
+        {
+          "command": "gitTagManager.createTag",
+          "when": "view == gitTagManager.commits && viewItem == commit",
+          "group": "1_tag@1"
+        },
+        {
+          "command": "gitTagManager.createTagAndPush",
+          "when": "view == gitTagManager.commits && viewItem == commit",
+          "group": "1_tag@2"
+        },
+        {
+          "command": "gitTagManager.copyCommitHash",
+          "when": "view == gitTagManager.commits && viewItem == commit",
+          "group": "9_copy@1"
+        },
+        {
+          "command": "gitTagManager.pushTag",
+          "when": "view == gitTagManager.commits && viewItem =~ /^tag\\.(local|unknown)$/",
+          "group": "inline"
+        },
+        {
+          "command": "gitTagManager.pushTag",
+          "when": "view == gitTagManager.commits && viewItem =~ /^tag\\.(local|unknown)$/",
+          "group": "1_tag@1"
+        },
+        {
+          "command": "gitTagManager.deleteTag",
+          "when": "view == gitTagManager.commits && viewItem =~ /^tag\\./",
+          "group": "2_delete@1"
+        },
+        {
+          "command": "gitTagManager.copyTagName",
+          "when": "view == gitTagManager.commits && viewItem =~ /^tag\\./",
+          "group": "9_copy@1"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Git Tag Manager",
+      "properties": {
+        "gitTagManager.tagNaming": {
+          "type": "string",
+          "enum": [
+            "freeText",
+            "semver"
+          ],
+          "enumItemLabels": [
+            "Free text",
+            "Semantic version"
+          ],
+          "enumDescriptions": [
+            "Type any tag name each time.",
+            "Suggest the next patch, minor or major version (for example v1.0.1) based on the latest version tag."
+          ],
+          "default": "freeText",
+          "scope": "window",
+          "order": 1,
+          "markdownDescription": "How new tags are named. You are asked once, the first time you create a tag; change it here or with **Git Tag Manager: Configure Tag Naming...**"
+        },
+        "gitTagManager.semverPrefix": {
+          "type": "string",
+          "default": "v",
+          "scope": "window",
+          "order": 2,
+          "markdownDescription": "Text placed before the version number when `#gitTagManager.tagNaming#` is `semver`. Use `v` for `v1.0.1`, or leave it empty for `1.0.1`."
+        },
+        "gitTagManager.askForMessage": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "order": 3,
+          "markdownDescription": "Ask for an optional message when creating a tag. A tag with a message is an annotated tag; without one it is a lightweight tag. Turn this off to always create lightweight tags without being asked."
+        },
+        "gitTagManager.remote": {
+          "type": "string",
+          "default": "origin",
+          "scope": "window",
+          "order": 4,
+          "markdownDescription": "The remote that tags are pushed to and checked against. If the repository has no remote with this name, the current branch's upstream remote is used instead."
+        },
+        "gitTagManager.checkRemote": {
+          "type": "boolean",
+          "default": true,
+          "scope": "window",
+          "order": 5,
+          "markdownDescription": "Check which tags exist on the remote, so each tag can show whether it has been pushed. This runs `git ls-remote --tags` when the view opens, when you refresh, and when a new tag appears."
+        },
+        "gitTagManager.maxCommits": {
+          "type": "integer",
+          "default": 200,
+          "minimum": 10,
+          "maximum": 5000,
+          "scope": "window",
+          "order": 6,
+          "markdownDescription": "How many commits of the current branch to list. Use **Load more commits** at the end of the list to see older ones."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"require('fs').rmSync('out',{recursive:true,force:true})\"",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "test:unit": "mocha --ui tdd \"out/test/unit/*.test.js\"",
+    "test:integration": "node ./out/test/runTest.js",
+    "test": "npm run compile && npm run test:unit && npm run test:integration",
+    "vscode:prepublish": "npm run clean && npm run compile",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/mocha": "^10.0.10",
+    "@types/node": "^22.20.8",
+    "@types/vscode": "1.90.0",
+    "@vscode/test-electron": "^3.1.0",
+    "@vscode/vsce": "^4.1.1",
+    "mocha": "^11.8.0",
+    "typescript": "^7.0.2"
+  }
+}

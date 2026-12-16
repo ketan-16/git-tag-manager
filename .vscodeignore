@@ -1,0 +1,16 @@
+# Everything that is not needed to run the extension stays out of the published package.
+.vscode/**
+.vscode-test/**
+.github/**
+.gitignore
+.vscodeignore
+src/**
+out/test/**
+**/*.map
+**/*.ts
+tsconfig.json
+resources/icon.svg
+# The README shows these from GitHub, so they do not need to travel inside the package.
+images/**
+node_modules/**
+*.vsix
